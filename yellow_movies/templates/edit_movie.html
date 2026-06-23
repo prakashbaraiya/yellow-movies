@@ -1,0 +1,57 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container section">
+  <h2>Edit Movie</h2>
+  <form method="post" class="movie-form">
+    <label>Title<input name="title" value="{{ movie.title }}" /></label>
+    <label>Year<input name="year" value="{{ movie.year }}" /></label>
+    <label
+      >Rating<input
+        name="rating"
+        type="number"
+        step="0.1"
+        min="0"
+        max="10"
+        value="{{ movie.rating }}"
+    /></label>
+    <label>Genres<input name="genres" value="{{ movie.genres }}" /></label>
+    <label
+      >Poster URL<input name="poster_url" value="{{ movie.poster_url }}"
+    /></label>
+    <label
+      >Trailer URL<input name="trailer_url" value="{{ movie.trailer_url }}"
+    /></label>
+    <label
+      >Description<textarea name="description">
+{{ movie.description }}</textarea
+      >
+    </label>
+    <label
+      ><input
+        type="checkbox"
+        name="trending"
+        {%
+        if
+        movie.trending
+        %}checked{%
+        endif
+        %}
+      />
+      Trending</label
+    >
+    <label
+      ><input
+        type="checkbox"
+        name="top_rated"
+        {%
+        if
+        movie.top_rated
+        %}checked{%
+        endif
+        %}
+      />
+      Top Rated</label
+    >
+    <div><button class="btn">Save</button></div>
+  </form>
+</div>
+{% endblock %}

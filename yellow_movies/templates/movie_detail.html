@@ -1,0 +1,27 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container section detail" data-movie-id="{{ movie.id }}">
+  <div class="detail-inner">
+    <img
+      class="poster"
+      src="{{ movie.poster_url }}"
+      alt="{{ movie.title }} poster"
+    />
+    <div class="info">
+      <h1>{{ movie.title }}</h1>
+      <p class="sub">
+        {{ movie.rating }} · {{ movie.genres }} · {{ movie.year }}
+      </p>
+      <p class="desc">{{ movie.description }}</p>
+      <div class="actions">
+        {% if movie.trailer_url %}
+        <a target="_blank" class="btn" href="{{ movie.trailer_url }}"
+          >Watch Trailer</a
+        >
+        {% endif %}
+        <button id="fav-btn" class="btn alt">Add to Favorites</button>
+        <button id="watchlist-btn" class="btn">Add to Watchlist</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container section">
+  <h2>Admin Panel</h2>
+  <a class="btn" href="/admin/add">Add Movie</a>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Year</th>
+        <th>Rating</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in movies %}
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.title }}</td>
+        <td>{{ m.year }}</td>
+        <td>{{ m.rating }}</td>
+        <td>
+          <a href="/admin/edit/{{ m.id }}">Edit</a>
+          <form
+            action="/admin/delete/{{ m.id }}"
+            method="post"
+            style="display: inline"
+          >
+            <button class="link-del">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="5">No movies yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

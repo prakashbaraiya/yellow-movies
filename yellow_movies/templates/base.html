@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Yellow Movies</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <script src="/static/js/main.js" defer></script>
+  </head>
+  <body class="light">
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="brand">Yellow Movies</a>
+        <nav>
+          <a href="/">Home</a>
+          <a href="/search">Search</a>
+          <a href="/admin">Admin</a>
+          <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <div class="flash">{{ messages[0] }}</div>
+      {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <div class="container">© Yellow Movies</div>
+    </footer>
+  </body>
+</html>

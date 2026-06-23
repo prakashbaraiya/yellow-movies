@@ -1,0 +1,18 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container section">
+  <h2>Search Results for "{{ query }}"</h2>
+  <div class="cards">
+    {% for m in results %}
+    <a class="card" href="/movie/{{m.id}}">
+      <img src="{{ m.poster_url }}" alt="{{ m.title }} poster" />
+      <div class="meta">
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.rating }} · {{ m.year }}</p>
+      </div>
+    </a>
+    {% else %}
+    <p>No results found.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

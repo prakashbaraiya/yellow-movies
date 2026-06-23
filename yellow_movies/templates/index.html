@@ -1,0 +1,72 @@
+{% extends 'base.html' %} {% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="left">
+      <h1>Welcome to Yellow Movies</h1>
+      <p class="lead">How are you feeling today?</p>
+      <div class="mood-grid">
+        <a class="mood-card" href="/recommend/happy">😊<span>Happy</span></a>
+        <a class="mood-card" href="/recommend/sad">😢<span>Sad</span></a>
+        <a class="mood-card" href="/recommend/romantic"
+          >❤️<span>Romantic</span></a
+        >
+        <a class="mood-card" href="/recommend/bored">😴<span>Bored</span></a>
+        <a class="mood-card" href="/recommend/family">👨‍👩‍👧‍👦<span>Family</span></a>
+        <a class="mood-card" href="/recommend/scared">😱<span>Scared</span></a>
+        <a class="mood-card" href="/recommend/excited"
+          >🔥<span>Excited</span></a
+        >
+      </div>
+      <form action="/search" class="hero-search">
+        <input
+          type="search"
+          name="q"
+          placeholder="Search for movies, genres, actors..."
+        />
+        <button>Search</button>
+      </form>
+      <div class="hero-actions">
+        <a href="/what_should_i_watch" class="btn"
+          >What Should I Watch Tonight?</a
+        >
+        <a href="/random" class="btn alt">Surprise Me</a>
+      </div>
+    </div>
+    <div class="right">
+      <img src="/static/img/hero-movies.svg" alt="movies" />
+    </div>
+  </div>
+</section>
+<section class="section container">
+  <h2>Trending</h2>
+  <div class="cards">
+    {% for m in trending %}
+    <a class="card" href="/movie/{{m.id}}">
+      <img src="{{ m.poster_url }}" alt="{{ m.title }} poster" />
+      <div class="meta">
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.rating }} · {{ m.year }}</p>
+      </div>
+    </a>
+    {% else %}
+    <p>No trending movies yet.</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="section container">
+  <h2>Top Rated</h2>
+  <div class="cards">
+    {% for m in top_rated %}
+    <a class="card" href="/movie/{{m.id}}">
+      <img src="{{ m.poster_url }}" alt="{{ m.title }} poster" />
+      <div class="meta">
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.rating }} · {{ m.year }}</p>
+      </div>
+    </a>
+    {% else %}
+    <p>No top rated movies yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
